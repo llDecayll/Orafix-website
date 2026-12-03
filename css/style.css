@@ -1787,13 +1787,17 @@ button, input, select, textarea {
 }
 
 .footer-logo {
+  display: inline-block;
+  background-color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
   margin-bottom: 1.25rem;
 }
 
 .footer-logo img {
   height: 54px;
   width: auto;
-  filter: brightness(0) invert(1);
+  display: block;
 }
 
 .footer-about-text {
