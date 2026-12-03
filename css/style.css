@@ -2245,6 +2245,10 @@ button, input, select, textarea {
 }
 
 /* Anniversary Popup Modal */
+#anniversary-modal {
+  z-index: 9999;
+}
+
 .anniversary-modal-container {
   max-width: 520px;
   padding: 2.25rem 2rem;
