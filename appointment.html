@@ -161,59 +161,17 @@
           <h3 style="margin-bottom: 0.5rem;">Fill In Your Details</h3>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Select your preferred date & service. We will call you to confirm.</p>
           
-          <form class="booking-form">
-            <div class="form-group">
-              <label class="form-label">Full Name *</label>
-              <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
-            </div>
-            
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp Number *</label>
-                <input type="tel" name="phone" class="form-control" placeholder="+91 73383 39481" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" name="email" class="form-control" placeholder="name@example.com">
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label">Preferred Date *</label>
-                <input type="date" name="date" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Preferred Time Slot</label>
-                <select name="time_slot" class="form-control">
-                  <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM - 1:00 PM)</option>
-                  <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Treatment or Concern *</label>
-              <select name="service" class="form-control" required>
-                <option value="General Checkup & Consultation">General Dental Checkup & Consultation</option>
-                <option value="Teeth Whitening & Smile Makeover">Teeth Whitening & Smile Makeover</option>
-                <option value="Orthodontics (Braces / Aligners)">Orthodontics (Braces / Aligners)</option>
-                <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
-                <option value="Gum Treatment / Deep Cleaning">Gum Treatment / Deep Cleaning</option>
-                <option value="Wisdom Teeth / Surgical Extraction">Wisdom Teeth / Surgical Extraction</option>
-                <option value="Emergency Tooth Pain">Emergency Tooth Pain</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Additional Notes (Optional)</label>
-              <textarea name="notes" class="form-control" rows="3" placeholder="Tell us if you are experiencing tooth pain, sensitivity, etc."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-              <i class="fa-regular fa-calendar-check"></i> Book Consultation Now
-            </button>
-          </form>
+          <iframe id="iugale-lead-form-938dcd69f73d4f47a15b5d14f0db9a3f" src="https://workspace.iugale.com/api/public-forms/938dcd69f73d4f47a15b5d14f0db9a3f?hideTitle=1&accent=0D9488&transparent=1&btn=Book+Appointment&captcha=hidden" width="100%" height="480" frameborder="0" style="border:none;border-radius:12px;max-width:100%;" scrolling="no"></iframe>
+          <script>
+          (function() {
+            window.addEventListener("message", function(e) {
+              if (!e.data || e.data.type !== "iugale-lead-form-resize" || e.data.token !== "938dcd69f73d4f47a15b5d14f0db9a3f") return;
+              var frame = document.getElementById("iugale-lead-form-938dcd69f73d4f47a15b5d14f0db9a3f");
+              if (frame) frame.style.height = e.data.height + "px";
+            });
+          })();
+          </script>
+          <script src="https://workspace.iugale.com/api/public-track/script.js?f=938dcd69f73d4f47a15b5d14f0db9a3f" async></script>
         </div>
       </div>
     </div>

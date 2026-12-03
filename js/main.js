@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAnniversaryBanner();
   initStickyHeader();
   initMobileNav();
   initAnimatedCounters();
@@ -349,6 +350,127 @@ function initLeadTracking() {
       window.dataLayer.push({
         event: 'whatsapp_click'
       });
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   10. Anniversary Notification Banner & Learn More Popup
+   -------------------------------------------------------------------------- */
+function initAnniversaryBanner() {
+  const bookHref = document.getElementById('book-appointment')
+    ? '#book-appointment'
+    : 'appointment.html';
+
+  if (!sessionStorage.getItem('orafix_anniversary_banner_dismissed')) {
+    const banner = document.createElement('div');
+    banner.className = 'anniversary-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Anniversary Special Announcement');
+    banner.innerHTML = `
+      <div class="container anniversary-banner-inner">
+        <span class="anniversary-badge"><i class="fa-solid fa-gift"></i> Anniversary Special</span>
+        <span class="anniversary-text">
+          Celebrating our Anniversary on the <strong>7th</strong> — Get <strong>50% OFF</strong> on Consultation &amp; Cleaning!
+        </span>
+        <div class="anniversary-actions">
+          <a href="${bookHref}" class="anniversary-btn anniversary-btn-primary">
+            <i class="fa-regular fa-calendar-check"></i> Book Appointment
+          </a>
+          <a href="tel:+917338339481" class="anniversary-btn anniversary-btn-outline">
+            <i class="fa-solid fa-phone"></i> Call Us Now
+          </a>
+          <button type="button" class="anniversary-btn anniversary-btn-learn" id="anniversary-learn-more-btn">
+            Learn More
+          </button>
+        </div>
+      </div>
+      <button type="button" class="anniversary-close" aria-label="Dismiss announcement">&times;</button>
+    `;
+
+    const topBar = document.querySelector('.top-bar');
+    if (topBar && topBar.parentNode) {
+      topBar.parentNode.insertBefore(banner, topBar);
+    } else {
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+
+    const dismissBtn = banner.querySelector('.anniversary-close');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        banner.remove();
+        sessionStorage.setItem('orafix_anniversary_banner_dismissed', '1');
+      });
+    }
+  }
+
+  const modal = document.createElement('div');
+  modal.id = 'anniversary-modal';
+  modal.className = 'modal-overlay';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'anniversary-modal-title');
+  modal.innerHTML = `
+    <div class="modal-container anniversary-modal-container">
+      <button type="button" class="modal-close-icon anniversary-modal-close" aria-label="Close popup">&times;</button>
+      <div class="anniversary-modal-badge">
+        <i class="fa-solid fa-sparkles"></i> Anniversary Celebration on the 7th
+      </div>
+      <h3 id="anniversary-modal-title" class="anniversary-modal-title">
+        50% OFF on Consultation &amp; Cleaning
+      </h3>
+      <p style="color: var(--text-body); font-size: 0.95rem; line-height: 1.6;">
+        Join us in celebrating our Anniversary on the <strong>7th</strong> at OraFix Dental Care, HBR Layout, Bengaluru! Book your visit in advance to claim this limited-day offer.
+      </p>
+      <div class="anniversary-modal-highlight">
+        <ul class="anniversary-modal-list">
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>50% Off Dental Consultation:</strong> Comprehensive oral exam &amp; personalized treatment plan with Dr. Sheema M.</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>50% Off Teeth Cleaning:</strong> Gentle ultrasonic scaling &amp; polishing for a brighter, healthier smile.</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>Valid on the 7th:</strong> Limited slots available — reserve online or call us now to lock in your slot.</span></li>
+        </ul>
+      </div>
+      <div class="anniversary-modal-actions">
+        <a href="${bookHref}" class="btn btn-primary anniversary-modal-book">
+          <i class="fa-regular fa-calendar-check"></i> Book Appointment
+        </a>
+        <a href="tel:+917338339481" class="btn btn-secondary">
+          <i class="fa-solid fa-phone"></i> Call +91 73383 39481
+        </a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  function openAnniversaryModal() {
+    modal.classList.add('active');
+  }
+
+  function closeAnniversaryModal() {
+    modal.classList.remove('active');
+  }
+
+  const learnMoreBtn = document.getElementById('anniversary-learn-more-btn');
+  if (learnMoreBtn) {
+    learnMoreBtn.addEventListener('click', openAnniversaryModal);
+  }
+
+  const closeModalBtn = modal.querySelector('.anniversary-modal-close');
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', closeAnniversaryModal);
+  }
+
+  const bookBtn = modal.querySelector('.anniversary-modal-book');
+  if (bookBtn && bookHref === '#book-appointment') {
+    bookBtn.addEventListener('click', closeAnniversaryModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeAnniversaryModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeAnniversaryModal();
     }
   });
 }

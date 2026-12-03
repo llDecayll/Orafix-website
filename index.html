@@ -689,37 +689,17 @@
             <h3 style="color: var(--dark-heading); margin-bottom: 0.5rem; font-size: 1.4rem;">Schedule An Appointment</h3>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Fill out the form and our clinic team will confirm your slot.</p>
             
-            <form class="booking-form">
-              <div class="form-group">
-                <label class="form-label">Full Name *</label>
-                <input type="text" name="name" class="form-control" placeholder="e.g. Ramesh Kumar" required>
-              </div>
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-label">Phone Number *</label>
-                  <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Preferred Date</label>
-                  <input type="date" name="date" class="form-control">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Service Needed</label>
-                <select name="service" class="form-control">
-                  <option value="General Consultation & Checkup">General Consultation & Checkup</option>
-                  <option value="Cosmetic Dentistry (Whitening / Veneers)">Cosmetic Dentistry (Whitening / Veneers)</option>
-                  <option value="Orthodontics (Braces / Aligners)">Orthodontics (Braces / Aligners)</option>
-                  <option value="Root Canal Treatment (RCT)">Root Canal Treatment (RCT)</option>
-                  <option value="Periodontal / Gum Treatment">Periodontal / Gum Treatment</option>
-                  <option value="Emergency Toothache Care">Emergency Toothache Care</option>
-                  <option value="Dental Implants">Dental Implants</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
-                <i class="fa-regular fa-paper-plane"></i> Confirm Appointment Request
-              </button>
-            </form>
+            <iframe id="iugale-lead-form-938dcd69f73d4f47a15b5d14f0db9a3f" src="https://workspace.iugale.com/api/public-forms/938dcd69f73d4f47a15b5d14f0db9a3f?hideTitle=1&accent=0D9488&transparent=1&btn=Book+Appointment&captcha=hidden" width="100%" height="480" frameborder="0" style="border:none;border-radius:12px;max-width:100%;" scrolling="no"></iframe>
+            <script>
+            (function() {
+              window.addEventListener("message", function(e) {
+                if (!e.data || e.data.type !== "iugale-lead-form-resize" || e.data.token !== "938dcd69f73d4f47a15b5d14f0db9a3f") return;
+                var frame = document.getElementById("iugale-lead-form-938dcd69f73d4f47a15b5d14f0db9a3f");
+                if (frame) frame.style.height = e.data.height + "px";
+              });
+            })();
+            </script>
+            <script src="https://workspace.iugale.com/api/public-track/script.js?f=938dcd69f73d4f47a15b5d14f0db9a3f" async></script>
           </div>
         </div>
       </div>
